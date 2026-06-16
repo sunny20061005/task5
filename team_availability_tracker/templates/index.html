@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Team Availability Tracker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+    <h1>Team Availability Tracker</h1>
+    <table>
+        <tr>
+            <th>Name</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+        {% for member in members %}
+        <tr>
+            <td><strong>{{ member.name }}</strong> - {{ member.role }}</td>
+            <td>
+                {% if member.available %}
+                <span class="available">🟢 AVAILABLE</span>
+                {% else %}
+                <span class="busy">🔴 BUSY</span>
+                {% endif %}
+            </td>
+            <td>
+                <button onclick="toggleStatus({{ member.id }})">Toggle</button>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+
+<script>
+function toggleStatus(id){
+    fetch(`/toggle/${id}`, {method:"POST"})
+    .then(res=>res.json())
+    .then(()=>location.reload());
+}
+</script>
+</body>
+</html>

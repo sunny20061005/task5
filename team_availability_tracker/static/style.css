@@ -1,0 +1,30 @@
+body{
+    font-family: Arial, sans-serif;
+    background:#f4f4f4;
+}
+.container{
+    width:80%;
+    margin:40px auto;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+}
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+th,td{
+    padding:15px;
+    border-bottom:1px solid #ddd;
+}
+button{
+    padding:8px 15px;
+}
+.available{
+    color:green;
+    font-weight:bold;
+}
+.busy{
+    color:red;
+    font-weight:bold;
+}
